@@ -1,5 +1,13 @@
-import "@/styles/globals.css";
+import { SessionProvider } from 'next-auth/react';
+import { FiltroProvider } from '../context/FiltroContext';
 
-export default function App({ Component, pageProps }) {
-  return <Component {...pageProps} />;
+export default function MyApp({ Component, pageProps }) {
+  return (
+    <SessionProvider session={pageProps.session}>
+        <FiltroProvider>
+      <Component {...pageProps} />
+        </FiltroProvider>
+
+    </SessionProvider>
+  );
 }

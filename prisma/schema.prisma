@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Point {
+  id        Int      @id @default(autoincrement())
+  lat       Float
+  lng       Float
+  userId    String
+  createdAt DateTime @default(now())
+}
+model Categoria {
+  id        Int      @id @default(autoincrement())
+  nombre    String   @unique
+  locales   Local[]  // Relación con Local
+}
+
+model Local {
+  id          Int        @id @default(autoincrement())
+  nombre      String
+  direccion   String
+  lat         Float
+  lng         Float
+  categoriaId Int
+  categoria   Categoria  @relation(fields: [categoriaId], references: [id])
+  vistas      Int        @default(0)
+  token       String?    @unique
+  descripcion String?
+  horarios    String?   // 🆕 Campo libre de horarios
+  imagenes    Imagen[]   // relación con imágenes
+  usuarioId   Int
+  usuario     Usuario    @relation(fields: [usuarioId], references: [id])
+}
+
+model Imagen {
+  id      Int    @id @default(autoincrement())
+  url     String
+  localId Int
+  local   Local  @relation(fields: [localId], references: [id])
+}
+
+model Usuario {
+  id       Int     @id @default(autoincrement())
+  name     String
+  email    String  @unique
+  password String
+
+  locales  Local[] // relación inversa
+}

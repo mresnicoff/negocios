@@ -1,0 +1,1 @@
+TRUNCATE TABLE "Imagen", "Local", "Categoria", "Usuario" RESTART IDENTITY CASCADE;
